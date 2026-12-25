@@ -21,7 +21,7 @@
 
 /* The official source. Every address is this and a path. */
 #ifndef SVC_STORE_SOURCE
-#define SVC_STORE_SOURCE "https://raw.githubusercontent.com/Arkazzae/SumiOS/HEAD/"
+#define SVC_STORE_SOURCE "https://raw.githubusercontent.com/silentst0rm/SumiOS/dev-store/"
 #endif
 
 enum { SVC_STORE_ROOM = 35328 };

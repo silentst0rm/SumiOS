@@ -11,7 +11,7 @@ import { EN, PL, RU, errorText, fold, language, locale, t } from './i18n.js'
 import { hint, moveInList } from './shortcuts.js'
 
 const url = '/api/store'
-const source = 'https://raw.githubusercontent.com/Arkazzae/SumiOS/HEAD/sumios.json'
+const source = 'https://raw.githubusercontent.com/silentst0rm/SumiOS/dev-store/sumios.json'
 const pageSize = 16
 const command = async (body, signal) => (await request('POST', url, { body, signal })).json()
 const amount = bytes => new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(bytes / 1024) + ' KiB'

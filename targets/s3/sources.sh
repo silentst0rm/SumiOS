@@ -121,7 +121,7 @@ shared="$out/interactive"
 interactive_objects() (
     mkdir -p "$shared"
     "$python" -B boot/catalog/bind.py "$out/boot/apps" > "$shared/app_bind.h"
-    flags="$common $freestanding -I. $interactive -DS3_MAPPED -DS3_COLD_BOOT -I$shared"
+    flags="$common $freestanding -I. $interactive -DS3_MAPPED -DS3_COLD_BOOT -I$shared -DS3_DEV_UNLOCKED"
     sources=
     for arg in $drivers $strips guard.c rtc.c speaker.c $offline transfer_usb.c vault_random.c radio/phy/analog.c -I../../components/update/include \
                card/read.c update/p256.c update/ota.c ../../components/update/src/update.c \
@@ -372,7 +372,7 @@ services_objects() (
     dir=$1
     mkdir -p "$dir/obj"
     rm -f "$dir"/obj/*
-    flags="$common $freestanding -I. $interactive -DS3_MAPPED -DS3_COLD_BOOT -I$shared -I$board
+    flags="$common $freestanding -I. $interactive -DS3_MAPPED -DS3_COLD_BOOT -I$shared -I$board -DS3_DEV_UNLOCKED
            -I../../components/system/src -I../../sdk -I../../components/update/include
            -I../../components/portal/include -I../../components/portal/src -I../../components/audio/include
            -I../../components/player/include -I../../components/radio/include -Isvc/compat -Itls

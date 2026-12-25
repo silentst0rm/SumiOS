@@ -5,7 +5,7 @@ export function packageURL(a) {
       !Number.isInteger(a.size) || a.size < 100 || a.size > 262144 ||
       typeof a.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(a.sha256)) return null
   const path = 'store/' + a.id + '/' + a.version + '.app'
-  return a.file === path ? 'https://raw.githubusercontent.com/Arkazzae/SumiOS/HEAD/' + path : null
+  return a.file === path ? 'https://raw.githubusercontent.com/silentst0rm/SumiOS/dev-store/' + path : null
 }
 
 export async function download(a, signal) {

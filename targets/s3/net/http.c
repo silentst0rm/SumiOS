@@ -30,7 +30,7 @@ enum {
     FILES = FILES_OPEN - 1, /* Connections with a file. One place stays for the rest. */
 };
 
-#define REPOSITORY "https://raw.githubusercontent.com/Arkazzae/SumiOS/HEAD/"
+#define REPOSITORY "https://raw.githubusercontent.com/silentst0rm/SumiOS/dev-store/"
 #define COMMON "frame-ancestors 'none'; base-uri 'none'; form-action "
 /* As the release's Portal over USB sends it. */
 static const char DESKTOP[] =

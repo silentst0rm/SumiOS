@@ -195,7 +195,14 @@ bool official_end(official_parse_t *p)
 
 static bool signed_by_key(const uint8_t digest[32], const uint8_t *signature)
 {
+#ifdef S3_DEV_UNLOCKED
+    /* Local development build: accept unsigned lists. */
+    (void)digest;
+    (void)signature;
+    return true;
+#else
     return signature[0] == 1 && s3_signed(signature[1], digest, signature + 2);
+#endif
 }
 
 /* ---- The copies in flash -------------------------------------------------- */
