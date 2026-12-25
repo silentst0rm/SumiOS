@@ -18,6 +18,7 @@ static const struct {
     [ROW_DISPLAY] = {TEXT_DISPLAY, KIND_PAGE, PAGE_DISPLAY, &gfx_icon_moon},
     [ROW_TIME] = {TEXT_TIME, KIND_PAGE, PAGE_TIME, &gfx_icon_clock},
     [ROW_LANGUAGE] = {TEXT_LANGUAGE_TITLE, KIND_PAGE, PAGE_LANGUAGE, &gfx_icon_text},
+    [ROW_INPUT] = {TEXT_INPUT_LANGUAGE, KIND_STEPS, 0, &gfx_icon_text},
     [ROW_DEVICE] = {TEXT_THIS_DEVICE, KIND_PAGE, PAGE_DEVICE, &gfx_icon_battery},
     [ROW_UPDATE] = {TEXT_UPDATE, KIND_PAGE, PAGE_UPDATE, &gfx_icon_install},
     [ROW_PORTAL] = {TEXT_PORTAL, KIND_PAGE, PAGE_PORTAL, &gfx_icon_remote},
@@ -165,6 +166,9 @@ static void main_value(const shell_t *sh, int what, item_t *it, int64_t at)
         break;
     case ROW_LANGUAGE:
         value = say(sh, TEXT_LANGUAGE);
+        break;
+    case ROW_INPUT:
+        value = text_in(sh->settings.input ? "ru" : "en", TEXT_LANGUAGE);
         break;
     case ROW_DEVICE:
         percent(v, sh->battery);
@@ -751,6 +755,14 @@ void choose_city(shell_t *sh, int city, int64_t now)
 
 static void step(shell_t *sh, int what, int by)
 {
+    if (what == ROW_INPUT) {
+        uint8_t to = sh->settings.input ? 0 : 1;
+        if (to != sh->settings.input) {
+            sh->settings.input = to;
+            change(sh);
+        }
+        return;
+    }
     uint8_t *v = what == ROW_BRIGHTNESS   ? &sh->settings.brightness
                  : what == ROW_VOLUME     ? &sh->settings.volume
                  : what == ROW_ICON_STYLE ? &sh->settings.icon_style
@@ -793,6 +805,10 @@ static void act(shell_t *sh, const item_t *it, int64_t now)
         break;
     case ROW_ICON_STYLE:
         sh->settings.icon_style = (sh->settings.icon_style + 1) % SHELL_ICON_STYLES;
+        change(sh);
+        break;
+    case ROW_INPUT:
+        sh->settings.input = sh->settings.input ? 0 : 1;
         change(sh);
         break;
     case ROW_ALWAYS_ON:
@@ -861,6 +877,9 @@ static void act(shell_t *sh, const item_t *it, int64_t now)
         break;
     case ROW_LANGUAGE_CODE:
         memcpy(sh->settings.language, text_codes[it->arg], sizeof sh->settings.language);
+        /* At the first start the keyboard starts in the language of the device. */
+        if (sh->screen == SHELL_SETUP)
+            sh->settings.input = !strcmp(text_codes[it->arg], "ru");
         list_apps(sh);
         change(sh);
         if (sh->screen == SHELL_SETUP)

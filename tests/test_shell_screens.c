@@ -114,7 +114,7 @@ static void start(shell_t *sh, bool done)
     link.wifi.on = link.bluetooth.on = true;
     link.wifi.connected = link.bluetooth.connected = -1;
     shell_settings_t s = {
-        "en", 7, 5, 1, 0, true, true, done, true, true, face, false, SHELL_ICONS_CLASSIC};
+        "en", 7, 5, 1, 0, true, true, done, true, true, face, false, SHELL_ICONS_CLASSIC, 0};
     memcpy(s.language, language, 3);
     s.city = (uint8_t)city_of_country(strcmp(language, "pl") ? "GB" : "PL");
     shell_start(sh, &config, &s);
@@ -192,9 +192,9 @@ static void settings(void)
     press(&sh, OS_KEY_LEFT, 0);
     press(&sh, OS_KEY_ENTER, 0);
     moment("settings", &sh);
-    times(&sh, OS_KEY_DOWN, 8);
+    times(&sh, OS_KEY_DOWN, 9);
     moment("settings-scrolled", &sh);
-    times(&sh, OS_KEY_UP, 4);
+    times(&sh, OS_KEY_UP, 5);
     moment("settings-display-row", &sh);
     press(&sh, OS_KEY_ENTER, 0);
     moment("settings-display", &sh);
@@ -253,7 +253,7 @@ static void settings(void)
     press(&sh, OS_KEY_DOWN, 0);
     moment("settings-time-manual", &sh);
     press(&sh, OS_KEY_ESC, 0);
-    times(&sh, OS_KEY_DOWN, 2);
+    times(&sh, OS_KEY_DOWN, 3);
     press(&sh, OS_KEY_ENTER, 0);
     moment("settings-device-top", &sh);
     times(&sh, OS_KEY_DOWN, 5);
@@ -617,7 +617,7 @@ static void update_page(void)
     press(&sh, OS_KEY_RIGHT, 0);
     press(&sh, OS_KEY_LEFT, 0);
     press(&sh, OS_KEY_ENTER, 0);
-    times(&sh, OS_KEY_DOWN, 8);
+    times(&sh, OS_KEY_DOWN, 9);
     press(&sh, OS_KEY_ENTER, 0);
     link_request_t r;
     CHECK(shell_request(&sh, &r) && r.ask == LINK_UPDATE_LOOK);
@@ -1003,7 +1003,7 @@ static void portal(void)
     press(&sh, OS_KEY_RIGHT, 0);
     press(&sh, OS_KEY_LEFT, 0);
     press(&sh, OS_KEY_ENTER, 0);
-    times(&sh, OS_KEY_DOWN, 9);
+    times(&sh, OS_KEY_DOWN, 10);
     press(&sh, OS_KEY_ENTER, 0);
     moment("portal-off", &sh);
     press(&sh, OS_KEY_ENTER, 0);
@@ -1049,7 +1049,7 @@ static void usb_portal(void)
     press(&sh, OS_KEY_RIGHT, 0);
     press(&sh, OS_KEY_LEFT, 0);
     press(&sh, OS_KEY_ENTER, 0);
-    times(&sh, OS_KEY_DOWN, 9);
+    times(&sh, OS_KEY_DOWN, 10);
     press(&sh, OS_KEY_ENTER, 0);
     press(&sh, OS_KEY_DOWN, 0);
     moment("portal-usb-off", &sh);
@@ -1156,7 +1156,7 @@ static void drive(void)
     press(&sh, OS_KEY_RIGHT, 0);
     press(&sh, OS_KEY_LEFT, 0);
     press(&sh, OS_KEY_ENTER, 0);
-    times(&sh, OS_KEY_DOWN, 10);
+    times(&sh, OS_KEY_DOWN, 11);
     moment("drive-row", &sh);
     press(&sh, OS_KEY_ENTER, 0);
     moment("drive-off", &sh);

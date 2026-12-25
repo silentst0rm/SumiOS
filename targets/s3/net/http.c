@@ -290,7 +290,8 @@ static uint32_t edition(const s3_preferences_t *p, const shell_settings_t *home)
 {
     uint32_t lang = !strcmp(p->language, "pl") ? 1 : !strcmp(p->language, "ru") ? 2 : 0;
     uint32_t n = lang | (uint32_t)p->brightness << 2 | (uint32_t)p->off << 6 |
-                 (uint32_t)p->volume << 9 | (uint32_t)p->city << 13;
+                 (uint32_t)p->volume << 9 | (uint32_t)p->city << 13 |
+                 (uint32_t)p->input << 20;
     if (home)
         n |= 1u << 21 | (uint32_t)home->face << 22 | (uint32_t)home->icon_style << 26 |
              (uint32_t)home->clock_24 << 28 | (uint32_t)home->always_on << 29;

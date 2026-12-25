@@ -23,6 +23,7 @@
   "always_on": "Always On",
   "time": "Time",
   "language_title": "Language",
+  "input_language": "Input language",
   "this_device": "This device",
   "wifi_on": "On",
   "wifi_off": "Off",

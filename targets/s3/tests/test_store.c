@@ -166,9 +166,15 @@ static void display(void)
     CHECK_EQ(s3_brightness(), 179);
     CHECK_EQ(s3_off_time(), 60000000);
     CHECK(!strcmp(s3_preferences()->language, "en"));
+    CHECK_EQ(s3_preferences()->input, 0);
     CHECK(!s3_adjust(PREF_COUNT, 1));
     CHECK(!s3_adjust(PREF_LIGHT, 2));
     CHECK(s3_adjust(PREF_LANGUAGE, 1));
+    CHECK_EQ(s3_preferences()->input, 0); /* An explicit default stays with the keyboard. */
+    CHECK(s3_adjust(PREF_INPUT, 1));
+    CHECK_EQ(s3_preferences()->input, 1);
+    CHECK(s3_adjust(PREF_INPUT, -1));
+    CHECK_EQ(s3_preferences()->input, 0);
     CHECK(s3_adjust(PREF_LIGHT, -1));
     CHECK(s3_adjust(PREF_OFF, -1));
     CHECK_EQ(s3_off_time(), 30000000);
@@ -209,14 +215,31 @@ static void display(void)
     CHECK(mount());
     s3_preferences_restore();
     CHECK_EQ(s3_preferences()->city, 7);
+    CHECK(s3_adjust(PREF_INPUT, 1));
+    CHECK(s3_store_flush());
+    CHECK(mount());
+    s3_preferences_restore();
+    CHECK_EQ(s3_preferences()->input, 1);
+    /* A record from before the setting follows its language; an explicit choice does not. */
+    const uint8_t russian[] = {'r', 'u', 0, 3, 0, 5, 7};
+    CHECK(s3_app_save("!system", "display", russian, sizeof russian));
+    s3_preferences_restore();
+    CHECK(!strcmp(s3_preferences()->language, "ru"));
+    CHECK_EQ(s3_preferences()->input, 1);
+    const uint8_t russian_us[] = {'r', 'u', 0, 3, 0, 5, 7, 0};
+    CHECK(s3_app_save("!system", "display", russian_us, sizeof russian_us));
+    s3_preferences_restore();
+    CHECK(!strcmp(s3_preferences()->language, "ru"));
+    CHECK_EQ(s3_preferences()->input, 0);
     /* A valid CRC cannot make an unknown code or out-of-range level valid. */
     const uint8_t bad[] = {'p', 'l', 'x', 0, 5, 11, 255};
-    CHECK(!s3_preferences_apply((s3_preferences_t){"xx", 1, 1, 1, 0}));
-    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 1, 5, 1, 0}));
-    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 1, 1, 11, 0}));
-    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 0, 1, 1, 0}));
-    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 1, 1, 1, 255}));
-    CHECK_EQ(s3_preferences()->city, 7);
+    CHECK(!s3_preferences_apply((s3_preferences_t){"xx", 1, 1, 1, 0, 0}));
+    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 1, 5, 1, 0, 0}));
+    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 1, 1, 11, 0, 0}));
+    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 0, 1, 1, 0, 0}));
+    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 1, 1, 1, 255, 0}));
+    CHECK(!s3_preferences_apply((s3_preferences_t){"pl", 1, 1, 1, 0, 2}));
+    CHECK_EQ(s3_preferences()->input, 0);
     CHECK(s3_app_save("!system", "display", bad, sizeof bad));
     CHECK(s3_store_flush());
     CHECK(mount());

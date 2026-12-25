@@ -192,6 +192,8 @@ void shell_start(shell_t *sh, const shell_config_t *config, const shell_settings
     sh->settings.brightness = (uint8_t)clamp(sh->settings.brightness, 1, 10);
     if (sh->settings.icon_style >= SHELL_ICON_STYLES)
         sh->settings.icon_style = SHELL_ICONS_CLASSIC;
+    if (sh->settings.input > 1)
+        sh->settings.input = 0;
     ui_spring_rest(&sh->scroll, 0);
     ui_spring_rest(&sh->games_row, 0);
     launcher_start(sh);

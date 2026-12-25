@@ -95,12 +95,14 @@ static void settings(const desktop_t *d)
     pair(volume, p->volume);
     pair(light, p->brightness);
     static const char *const times[] = {"30 s", "1 min", "2 min", "5 min"};
-    static const text_t names[] = {TEXT_LANGUAGE_TITLE, TEXT_BRIGHTNESS, TEXT_SCREEN_OFF, TEXT_VOLUME};
+    static const text_t names[] = {TEXT_LANGUAGE_TITLE, TEXT_BRIGHTNESS, TEXT_SCREEN_OFF,
+                                   TEXT_VOLUME, TEXT_INPUT_LANGUAGE};
     const char *values[] = {s3_text(TEXT_LANGUAGE), light + (p->brightness < 10),
                             p->off < 4 ? times[p->off] : s3_text(TEXT_NEVER),
-                            volume + (p->volume < 10)};
+                            volume + (p->volume < 10),
+                            s3_text_in(p->input ? "ru" : "en", TEXT_LANGUAGE)};
     for (unsigned i = 0; i < PREF_COUNT; ++i) {
-        int y = PREF_COUNT == 4 ? 40 + i * 21 : 47 + i * 26;
+        int y = PREF_COUNT == 5 ? 35 + i * 19 : PREF_COUNT == 4 ? 40 + i * 21 : 47 + i * 26;
         if (d->row == i)
             gfx_rect(&screen, 4, y - 16, 232, 21, (gfx_ink_t){0x198b, 255});
         row(y, s3_text(names[i]), values[i]);

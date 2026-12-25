@@ -128,6 +128,7 @@ static void display(shell_settings_t *s)
     s->screen_off = p->off;
     s->volume = p->volume;
     s->city = p->city;
+    s->input = p->input;
 }
 
 /* Without this record the first start was never finished. An image that has
@@ -191,7 +192,7 @@ static void save(desktop_t *d)
 {
     const shell_settings_t *s = &shell.settings;
     s3_preferences_t p = {.brightness = s->brightness, .volume = s->volume,
-                          .off = s->screen_off, .city = s->city};
+                          .off = s->screen_off, .city = s->city, .input = s->input};
     memcpy(p.language, s->language, sizeof p.language);
     const uint8_t v[FIELDS] = {
         d->shell, s->done, s->clock_24, s->face, s->always_on, s->icon_style,

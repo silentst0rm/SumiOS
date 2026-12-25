@@ -18,7 +18,7 @@ unsigned s3_qr_key(const char *name); /* S3_KEYS for an unknown name. */
 #define S3_FRESH_KEY "fresh" /* After a reset, until the first start is done. */
 #define S3_TAKEN_KEY "taken" /* Apps that may not connect, see svc/access.h. */
 #define S3_DISPLAY_KEY "display"
-enum { S3_DISPLAY_BYTES = 7 };
+enum { S3_DISPLAY_BYTES = 8 };
 #define S3_HOME_KEY "home"
 #define S3_AUTOMATIC_KEY "automatic" /* The clock is kept right, 1 when absent. */
 enum { S3_HOME_BYTES = 6 };

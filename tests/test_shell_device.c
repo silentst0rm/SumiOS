@@ -98,7 +98,7 @@ static void device_rows(const char *language)
 {
     shell_t sh;
     shell_settings_t s = {
-        "en", 7, 5, 1, 0, true, true, true, true, true, 0, false, SHELL_ICONS_CLASSIC};
+        "en", 7, 5, 1, 0, true, true, true, true, true, 0, false, SHELL_ICONS_CLASSIC, 0};
     memcpy(s.language, language, 3);
     link = (link_t){.flash_free = 2112, .card_free = LINK_NO_CARD};
     link.wifi.connected = link.bluetooth.connected = -1;
@@ -223,11 +223,54 @@ static void device_rows(const char *language)
     CHECK_EQ(items(&sh, PAGE_DEVICE), 6);
 }
 
+/* The default input language is a row of the main page, in both directions and with Enter. */
+static void input_row(const char *language)
+{
+    shell_t sh;
+    shell_settings_t s = {
+        "en", 7, 5, 1, 0, true, true, true, true, true, 0, false, SHELL_ICONS_CLASSIC, 0};
+    memcpy(s.language, language, 3);
+    link = (link_t){.flash_free = 2112, .card_free = LINK_NO_CARD};
+    link.wifi.connected = link.bluetooth.connected = -1;
+    link.fixed_firmware = link.card_update = link.usb_portal = true;
+    config.error = last_error;
+    failed = false;
+    shell_start(&sh, &config, &s);
+    press(&sh, OS_KEY_RIGHT);
+    press(&sh, OS_KEY_LEFT);
+    press(&sh, OS_KEY_ENTER);
+    walk_to(&sh, ROW_INPUT);
+    item_t it;
+    CHECK(item(&sh, PAGE_MAIN, row(&sh), &it, 0));
+    CHECK(!strcmp(it.row.label, text_in(language, TEXT_INPUT_LANGUAGE)));
+    CHECK(!strcmp(it.row.value, text_in("en", TEXT_LANGUAGE)));
+    CHECK_EQ(it.kind, KIND_STEPS);
+    CHECK_EQ(it.what, ROW_INPUT);
+    press(&sh, OS_KEY_RIGHT);
+    CHECK_EQ(sh.settings.input, 1);
+    CHECK(shell_changed(&sh));
+    CHECK(!strcmp(value_of(&sh, ROW_INPUT), text_in("ru", TEXT_LANGUAGE)));
+    press(&sh, OS_KEY_LEFT);
+    CHECK_EQ(sh.settings.input, 0);
+    CHECK(shell_changed(&sh));
+    CHECK(!strcmp(value_of(&sh, ROW_INPUT), text_in("en", TEXT_LANGUAGE)));
+    press(&sh, OS_KEY_ENTER);
+    CHECK_EQ(sh.settings.input, 1);
+    CHECK(shell_changed(&sh));
+    /* Changing the UI language in Settings does not move the keyboard default. */
+    walk_to(&sh, ROW_LANGUAGE);
+    press(&sh, OS_KEY_ENTER);
+    press(&sh, strcmp(language, "ru") ? OS_KEY_DOWN : OS_KEY_UP);
+    press(&sh, OS_KEY_ENTER);
+    CHECK(strcmp(sh.settings.language, language));
+    CHECK_EQ(sh.settings.input, 1);
+}
+
 /* Each of the four stands alone: its rows, steps and tiles come with it and with nothing else. */
 static void flags(void)
 {
     static const shell_settings_t set_up = {
-        "en", 7, 5, 1, 0, true, true, true, true, true, 0, false, SHELL_ICONS_CLASSIC};
+        "en", 7, 5, 1, 0, true, true, true, true, true, 0, false, SHELL_ICONS_CLASSIC, 0};
     for (int i = 0; i < 32; i++) {
         bool wifi = i & 1, bluetooth = i & 2, store = i & 4, portal = i & 8, cable = i & 16;
         shell_t sh;
@@ -303,5 +346,8 @@ int main(void)
     flags();
     device_rows("en");
     device_rows("pl");
+    input_row("en");
+    input_row("pl");
+    input_row("ru");
     TEST_END();
 }

@@ -22,7 +22,7 @@
 enum {
     SHELL_WEATHER = 7, SHELL_AGENDA, SHELL_LOOKS,
     SHELL_APPS_MAX = 200,
-    SHELL_FOUND_MAX = 216, /* Apps, the three tiles and the rows of the main page of settings. */
+    SHELL_FOUND_MAX = 217, /* Apps, the three tiles and the rows of the main page of settings. */
     SHELL_TYPED_MAX = 20,  /* Bytes of typed text. More do not fit the field. */
     SHELL_DEPTH = 3,       /* Pages of settings open at once. */
     SHELL_ASKED_MAX = 4,   /* Requests waiting for shell_request. One key makes two at most. */
@@ -102,6 +102,7 @@ typedef struct {
     uint8_t face; /* The look of quiet home, a ui_look_t, SHELL_WEATHER or SHELL_AGENDA. */
     bool always_on; /* A dim clock instead of a black screen after the timeout. */
     uint8_t icon_style; /* SHELL_ICONS_CLASSIC, SHELL_ICONS_DARK or SHELL_ICONS_LIGHT. */
+    uint8_t input; /* The default keyboard layout: 0 US, 1 Russian. */
 } shell_settings_t;
 
 /* A request as it was asked. The password is not in it: it stays in the field until it is taken. */

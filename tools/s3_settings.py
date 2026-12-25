@@ -129,7 +129,8 @@ def preferences(system):
     kind, language = system.get(b"language", (STRING, b"en\0"))
     if kind != STRING or language not in (b"en\0", b"pl\0"):
         raise ValueError("Unsupported system language")
-    yield b"!system", b"display", language + bytes(fields(display))
+    # The layout followed the UI language before it became a setting of its own.
+    yield b"!system", b"display", language + bytes(fields(display)) + bytes([language == b"ru\0"])
     desktop = bytes(fields(home))
     yield b"!system", b"home", desktop[:1] + desktop
 
@@ -179,7 +180,7 @@ def snapshot(records):
     payload += b"".join(row(*key, named[key]) for key in sorted(named))
     # Reserve Notes, Timer and absent system preferences, as in store.c.
     reserve = 512 + 4
-    for key, size in ((b"display", 7), (b"home", 6)):
+    for key, size in ((b"display", 8), (b"home", 6)):
         if (b"!system", key) not in named:
             reserve += 34 + size
     size = 16 + len(payload)

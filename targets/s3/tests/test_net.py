@@ -438,7 +438,7 @@ class Portal(unittest.TestCase):
             worker = name == "terminal-worker.js"
             self.assertEqual("wasm-unsafe-eval" in policy["script-src" if worker else "default-src"], worker)
             # The catalogue and its packages, and nowhere but there.
-            source = "https://raw.githubusercontent.com/Arkazzae/SumiOS/HEAD/"
+            source = "https://raw.githubusercontent.com/silentst0rm/SumiOS/dev-store/"
             self.assertEqual(policy.pop("connect-src"), "'self'" + ("" if worker else f" {source}sumios.json {source}store/"))
             self.assertNotIn("//", str(policy))
             tag = answer.getheader("ETag")

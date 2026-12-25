@@ -44,6 +44,7 @@ enum {
     ROW_DISPLAY,
     ROW_TIME,
     ROW_LANGUAGE,
+    ROW_INPUT,
     ROW_DEVICE,
     ROW_UPDATE,
     ROW_PORTAL, /* Hides without a portal, as the first two do without their radio. */

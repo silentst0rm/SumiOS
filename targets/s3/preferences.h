@@ -10,16 +10,16 @@
 #undef text_in
 #undef text_codes
 
-enum { PREF_LANGUAGE, PREF_LIGHT, PREF_OFF, PREF_VOLUME,
+enum { PREF_LANGUAGE, PREF_LIGHT, PREF_OFF, PREF_VOLUME, PREF_INPUT,
 #if defined(S3_FLASH_STORE) || defined(HOST)
-       PREF_COUNT = PREF_VOLUME + 1
+       PREF_COUNT = PREF_INPUT + 1
 #else
        PREF_COUNT = PREF_VOLUME
 #endif
 };
 typedef struct {
     char language[3];
-    uint8_t brightness, off, volume, city;
+    uint8_t brightness, off, volume, city, input;
 } s3_preferences_t;
 
 const s3_preferences_t *s3_preferences(void);

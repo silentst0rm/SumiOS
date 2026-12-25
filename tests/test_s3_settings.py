@@ -81,13 +81,13 @@ class Migration(unittest.TestCase):
                                         for app, key, value in records)
             actual = subprocess.run([WRITER], input=stream, stdout=subprocess.PIPE, check=True)
             self.assertEqual(settings.snapshot(records), actual.stdout)
-        # 12 KiB bank, less 54 header bytes and 597 reserved by the desktop.
+        # 12 KiB bank, less 54 header bytes and 598 reserved by the desktop.
         full = [(b"level", str(i).encode(), b"x" * 1024) for i in range(10)]
-        full += [(b"level", b"end", b"x" * 1023)]
+        full += [(b"level", b"end", b"x" * 1022)]
         stream = b"S3K1" + b"".join(settings.row(*r) for r in full)
         proc = subprocess.run([WRITER], input=stream, stdout=subprocess.PIPE, check=True)
         self.assertEqual(settings.snapshot(full), proc.stdout)
-        for bad in (full[:-1] + [(b"level", b"end", b"x" * 1024)], named * 2,
+        for bad in (full[:-1] + [(b"level", b"end", b"x" * 1023)], named * 2,
                     [(b"qr", b"ca", bytes(572))], [(b"qr", b"cq", b"x")]):
             with self.assertRaises(ValueError):
                 settings.snapshot(bad)
@@ -122,7 +122,7 @@ class Migration(unittest.TestCase):
 
     def test_only_preferences_by_default(self):
         self.assertEqual(self.decode(), ({}, {
-            (b"!system", b"display"): b"pl\0\x02\x01\x05\x54",
+            (b"!system", b"display"): b"pl\0\x02\x01\x05\x54\0",
             (b"!system", b"home"): bytes([0, 0, 0, 8, 1, 2]),
         }))
         self.assertNotIn(SECRET, settings.convert(SAMPLE, (), WRITER))
@@ -130,7 +130,7 @@ class Migration(unittest.TestCase):
     def test_legacy_defaults_and_app_opt_in(self):
         fixed, values = self.decode(backup(page(9, SYSTEM, u8(1, b"volume", 0))))
         self.assertEqual(values[b"!system", b"home"], bytes([1, 1, 1, 0, 0, 0]))
-        self.assertEqual(values[b"!system", b"display"], b"en\0\x07\x01\0\0")
+        self.assertEqual(values[b"!system", b"display"], b"en\0\x07\x01\0\0\0")
         fixed, values = self.decode(SAMPLE, "qr", "level")
         self.assertEqual(fixed, {2: SECRET, 17: b"last", 18: b"state"})
         self.assertEqual(values[b"level", b"saved"], b"firstsecond")

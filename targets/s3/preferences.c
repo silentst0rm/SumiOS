@@ -12,7 +12,7 @@
 /* A package ID cannot contain '!'. A saved language is independent of
  * the order of the dictionaries in the next build. */
 static const char system_id[] = S3_SYSTEM_ID, key[] = S3_DISPLAY_KEY;
-static s3_preferences_t current = {"en", 7, 1, 5, 0};
+static s3_preferences_t current = {"en", 7, 1, 5, 0, 0};
 _Static_assert(sizeof current == S3_DISPLAY_BYTES, "display settings on flash");
 
 const s3_preferences_t *s3_preferences(void)
@@ -35,8 +35,9 @@ static int language_index(const char code[3])
 
 void s3_preferences_restore(void)
 {
-    current = (s3_preferences_t){"en", 7, 1, 5, 0};
-    /* Five-byte records predate volume, six-byte records predate city. */
+    current = (s3_preferences_t){"en", 7, 1, 5, 0, 0};
+    /* Five-byte records predate volume, six-byte records predate city, and
+     * seven-byte records predate the input language. */
     s3_preferences_t p = current;
     size_t size = s3_app_load(system_id, key, &p, sizeof p);
     if (size < 5 || size > sizeof p)
@@ -51,12 +52,16 @@ void s3_preferences_restore(void)
         current.volume = p.volume;
     if (p.city < CITY_COUNT)
         current.city = p.city;
+    if (size == sizeof p && p.input < 2)
+        current.input = p.input;
+    else
+        current.input = (uint8_t)!strcmp(current.language, "ru");
 }
 
 bool s3_preferences_apply(s3_preferences_t next)
 {
     if (language_index(next.language) < 0 || !next.brightness || next.brightness > 10 ||
-        next.off > 4 || next.volume > 10 || next.city >= CITY_COUNT ||
+        next.off > 4 || next.volume > 10 || next.city >= CITY_COUNT || next.input >= 2 ||
         !s3_app_save(system_id, key, &next, sizeof next))
         return false;
     current = next;
@@ -92,6 +97,8 @@ bool s3_adjust(unsigned row, int direction)
         if ((direction < 0 && !next.volume) || (direction > 0 && next.volume == 10))
             return true;
         next.volume += direction;
+    } else if (row == PREF_INPUT) {
+        next.input = (uint8_t)!next.input;
     } else {
         return false;
     }

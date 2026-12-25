@@ -292,7 +292,7 @@ def persistence(qemu, directory, startup, translated):
         # Independently check the on-disk CRC and exercise generation wrap.
         wrapped = bytearray(updated)
         zero = struct.pack("<16s16sHii", b"level", b"zero", 8, 0, 3000)
-        setting = struct.pack("<16s16sH3sBBBB", b"!system", b"display", 7, b"pl", 8, 2, 6, int(level))
+        setting = struct.pack("<16s16sH3sBBBBB", b"!system", b"display", 8, b"pl", 8, 2, 6, int(level), 0)
         opened = struct.pack("<16s16sH", b"!system", b"apps", 45)
         have = {zero: 0, setting: 0, opened: 0}
         for i, (at, magic, generation, size, crc) in enumerate(commits):

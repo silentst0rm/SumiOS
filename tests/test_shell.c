@@ -13,7 +13,7 @@
 /* 17 December 2026, 13:05 UTC, which is 14:05 in Warsaw. */
 #define NOON_UTC ((int64_t)(city_days(2026, 12, 17) * 1440 + 13 * 60 + 5) * MINUTE)
 
-enum { ROW_BRIGHTNESS = 2, ROW_TIME = 5, ROW_DEVICE = 7 }; /* Rows of the main page, with radios. */
+enum { ROW_BRIGHTNESS = 2, ROW_TIME = 5, ROW_INPUT = 7, ROW_DEVICE = 8 }; /* Rows of the main page, with radios. */
 enum { ROW_FOUND = SHELL_ROWS + 2 }; /* The same in a search, which counts the two hidden rows. */
 enum { EDIT_DRIVE = 7 }; /* The screen of the USB drive in sh->edit. */
 
@@ -35,7 +35,7 @@ static link_t link;
 static live_play_t playing;
 static shell_config_t config = {app, 11, true, true, true, true, "0.1.0", &link, &playing, NULL, NULL, NULL};
 static const shell_settings_t set_up = {
-    "en", 7, 5, 1, 0, true, true, true, true, true, 0, false, SHELL_ICONS_CLASSIC};
+    "en", 7, 5, 1, 0, true, true, true, true, true, 0, false, SHELL_ICONS_CLASSIC, 0};
 static const ui_dialog_t missing = {"Not here yet", "Later.", {"Close", "OK"}, 1, false};
 
 static uint8_t layer[GFX_STRIDE_WHITE4(GFX_W) * GFX_H];
@@ -458,12 +458,13 @@ static void searches(void)
     CHECK_EQ(sh.screen, SHELL_SEARCH);
     /* At the start of a word first, then inside words: apps in the order of the row, then the
      * rows of settings. */
-    CHECK_EQ(sh.found_count, 6);
+    CHECK_EQ(sh.found_count, 7);
     CHECK(!strcmp(found(&sh, 0), "Notes"));
     CHECK(!strcmp(found(&sh, 1), "Snake"));
     CHECK(!strcmp(found(&sh, 2), "Terminal"));
     CHECK_EQ(sh.found[3], SHELL_TILE_SETTINGS);
     CHECK_EQ(sh.found[4], ROW_FOUND + ROW_BRIGHTNESS);
+    CHECK_EQ(sh.found[6], ROW_FOUND + ROW_INPUT);
     type(&sh, "o", 0);
     CHECK_EQ(sh.found_count, 1);
     CHECK(!sh.suggestion);
@@ -2218,7 +2219,7 @@ static void drive_rows(void)
         for (int k = 0; k < 20; k++)
             press(&sh, OS_KEY_DOWN, 0);
         /* The portal hides with the radios, and with an update as before. */
-        CHECK_EQ(row(&sh), 5 + 2 * radio + !fixed + (radio && !fixed) + drive);
+        CHECK_EQ(row(&sh), 6 + 2 * radio + !fixed + (radio && !fixed) + drive);
         draw(&sh, 5000 * MS);
         int last = row(&sh);
         float top = sh.scroll.target;
