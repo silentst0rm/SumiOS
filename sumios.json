@@ -395,15 +395,15 @@
       "group": "none",
       "versions": [
         {
-          "version": "1.0.1",
+          "version": "1.0.2",
           "api": 4,
-          "size": 18032,
-          "sha256": "cc0c68f232d90db79e57e84ba103825a67be5b926864c1444cae2c4aad4c783d",
-          "file": "store/music/1.0.1.app",
+          "size": 18808,
+          "sha256": "d2b81dea0af4e1f7cd549a13118edaa725253ba03ae20f5b481821899ec72f05",
+          "file": "store/music/1.0.2.app",
           "icon": [
             "QVBCwVA7VjqB2h3B4BvgIoHgSMHgTtpQgVZtwVBuUGhBUEiDbUhtw1DDQcMwg+Aw4KjDqEFGm8hWm2KmbbJtwm3SYt1W6EboNugr3SDSIMIgsiumNptGm0G6gMjKgNWL4JbgpuC21cLKzbrNqs2ewpO2k6aTlp6LqoC6gAA="
           ],
-          "sources": "5d6af8844baae96ff329b40af6577e397c687b7c8378ce7bc990faf63dc21908"
+          "sources": "e3f746ed91326ea37b9529a888e9bdcfa9f7e10097915b7496bc534fcbd65f40"
         }
       ]
     },
